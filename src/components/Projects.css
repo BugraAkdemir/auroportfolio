@@ -1,0 +1,106 @@
+.projects__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+    margin-top: var(--space-12);
+}
+
+.project-card {
+    overflow: visible;
+    cursor: pointer;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+.project-card__image {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.project-card:hover .project-card__overlay {
+    opacity: 1;
+}
+
+.project-card__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-light);
+    transition: all var(--duration-fast) var(--ease-out);
+    text-decoration: none;
+}
+
+.project-card__action:hover {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+}
+
+.project-card__body {
+    padding: var(--space-5);
+}
+
+.project-card__title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+}
+
+.project-card__desc {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: var(--space-4);
+}
+
+.project-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.project-card__tag {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--accent);
+    background: var(--accent-glow);
+    border-radius: var(--radius-full);
+    font-weight: 500;
+}
+
+@media (max-width: 968px) {
+    .projects__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .project-card__image {
+        height: 160px;
+    }
+
+    .project-card__body {
+        padding: var(--space-4);
+    }
+}
